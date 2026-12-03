@@ -31,7 +31,6 @@ const truckBaseSchema = z.object({
 
   // Truck registration form additions
   truck_type: z.string().min(1, "Truck type is required"),
-  truck_make_model: z.string().optional(),
   speed_governor_cert_no: z.string().optional(),
   images: z.record(z.string()).optional(),
 

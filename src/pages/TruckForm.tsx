@@ -18,7 +18,6 @@ const schema = z.object({
     .regex(/^K[A-Z]{2}\s?\d{3}[A-Z]$/i, "Expected format e.g. KDA 123B"),
   logbook_number: z.string().min(1, "Required"),
   truck_type: z.string().min(1, "Required"),
-  truck_make_model: z.string().optional(),
   truck_comesa_policy_number: z.string().min(1, "Required"),
   truck_comesa_date_expiry: z.string().min(1, "Required"),
   driver_name: z.string().min(1, "Required"),
@@ -93,7 +92,6 @@ export default function TruckForm({ truck, onSubmit, onViewAll }: TruckFormProps
           registration_number: truck.registration_number,
           logbook_number: truck.logbook_number ?? "",
           truck_type: (truck as any).truck_type ?? "",
-          truck_make_model: (truck as any).truck_make_model ?? "",
           truck_comesa_policy_number: truck.truck_comesa_policy_number ?? "",
           truck_comesa_date_expiry: truck.truck_comesa_date_expiry ?? "",
           driver_name: truck.driver_name ?? "",
@@ -183,7 +181,6 @@ export default function TruckForm({ truck, onSubmit, onViewAll }: TruckFormProps
       registration_number: values.registration_number.toUpperCase().trim(),
       logbook_number: values.logbook_number,
       truck_type: values.truck_type,
-      truck_make_model: values.truck_make_model,
       truck_comesa_policy_number: values.truck_comesa_policy_number,
       truck_comesa_date_expiry: values.truck_comesa_date_expiry,
       driver_name: values.driver_name,
@@ -258,13 +255,6 @@ export default function TruckForm({ truck, onSubmit, onViewAll }: TruckFormProps
             options={TRUCK_TYPES}
             error={errors.truck_type?.message}
             {...register("truck_type")}
-          />
-          <TextField
-            id="truck_make_model"
-            label="Truck Make/Model"
-            placeholder="e.g. Isuzu FRR"
-            error={errors.truck_make_model?.message}
-            {...register("truck_make_model")}
           />
           <TextField
             id="truck_comesa_policy_number"

@@ -96,7 +96,6 @@ export interface Truck {
 
   // Truck registration form additions
   truck_type?: string;
-  truck_make_model?: string;
   speed_governor_cert_no?: string;
 
   status: TruckStatus;
@@ -253,7 +252,6 @@ export interface TruckFormValues {
 
   // Truck registration form additions
   truck_type?: string;
-  truck_make_model?: string;
   speed_governor_cert_no?: string;
 
   trailer?: TrailerFormValues;

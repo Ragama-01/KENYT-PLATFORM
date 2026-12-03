@@ -29,7 +29,7 @@ function resolveImageUrl(url?: string | null): string | null {
 const ARCHIVE_REASONS = ["Sold", "Decommissioned", "Accident/Written off", "Contract ended", "Other"];
 
 const COLUMNS = [
-  "image", "registration_number", "logbook_number", "truck_type", "truck_make_model",
+  "image", "registration_number", "logbook_number", "truck_type",
   "truck_comesa_policy_number", "truck_comesa_date_expiry", "driver_name",
   "trailer_registration", "logbook_trailer", "trailer_comesa_policy_number", "trailer_comesa_date_expiry",
   "inspection_cert_number", "inspection_expiry", "speed_governor_cert_no", "speed_governor_expiry",
@@ -38,7 +38,6 @@ const COLUMNS = [
 
 const COLUMN_LABELS: Record<string, string> = {
   image: "Image", registration_number: "Truck Reg No.", logbook_number: "Truck Logbook No.",
-  truck_type: "Truck Type", truck_make_model: "Make/Model",
   truck_comesa_policy_number: "Truck COMESA No.", truck_comesa_date_expiry: "Truck COMESA Expiry",
   driver_name: "Driver Full Names", trailer_registration: "Trailer Reg No.",
   logbook_trailer: "Trailer Logbook No.", trailer_comesa_policy_number: "Trailer COMESA No.",
@@ -49,7 +48,7 @@ const COLUMN_LABELS: Record<string, string> = {
 };
 
 const BANDS: { label: string; cols: string[] }[] = [
-  { label: "TRUCK", cols: ["image", "registration_number", "logbook_number", "truck_type", "truck_make_model", "truck_comesa_policy_number", "truck_comesa_date_expiry", "driver_name"] },
+  { label: "TRUCK", cols: ["image", "registration_number", "logbook_number", "truck_type", "truck_comesa_policy_number", "truck_comesa_date_expiry", "driver_name"] },
   { label: "TRAILER", cols: ["trailer_registration", "logbook_trailer", "trailer_comesa_policy_number", "trailer_comesa_date_expiry"] },
   { label: "COMPLIANCE", cols: ["inspection_cert_number", "inspection_expiry", "speed_governor_cert_no", "speed_governor_expiry", "truck_insurance_expiry", "tgl_year", "tgl_number"] },
   { label: "DOCUMENTS", cols: ["documents"] },
@@ -89,7 +88,6 @@ async function fetchTrucks(archived: boolean): Promise<TruckRecord[]> {
     ...truck,
     id: truck.id ?? truck.truckId,
     truck_type: truck.truckType ?? truck.truck_type,
-    truck_make_model: truck.truckMakeModel ?? truck.truck_make_model,
     speed_governor_cert_no: truck.speedGovernorCertNo ?? truck.speed_governor_cert_no,
     images: truck.images ?? null,
     insurance_status: truck.insurance_status,

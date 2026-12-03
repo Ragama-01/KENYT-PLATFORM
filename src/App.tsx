@@ -282,7 +282,6 @@ export default function App() {
       inspection_sticker_no: truck.inspectionStickerNo ?? truck.inspection_sticker_no,
       driver_name: truck.driverName ?? truck.driver_name,
       truck_type: truck.truckType ?? truck.truck_type,
-      truck_make_model: truck.truckMakeModel ?? truck.truck_make_model,
       speed_governor_cert_no: truck.speedGovernorCertNo ?? truck.speed_governor_cert_no,
       images: truck.images ?? truck.images,
     }));

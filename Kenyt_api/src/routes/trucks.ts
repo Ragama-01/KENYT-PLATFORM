@@ -112,7 +112,6 @@ export default async function truckRoutes(app: FastifyInstance) {
 
            // Truck registration form additions
            truckType: v.truck_type || null,
-           truckMakeModel: v.truck_make_model || null,
            speedGovernorCertNo: v.speed_governor_cert_no || null,
            images: v.images ?? null,
 
