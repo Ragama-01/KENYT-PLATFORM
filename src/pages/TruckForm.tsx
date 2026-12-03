@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { TextField, SelectField, FieldGroup } from "../components/FormField";
+import { TextField, FieldGroup } from "../components/FormField";
 import { Button } from "../components/Button";
 import { API_BASE } from "../lib/api";
 import type { Truck, TruckFormValues } from "../types/models";
@@ -248,11 +248,9 @@ export default function TruckForm({ truck, onSubmit, onViewAll }: TruckFormProps
             error={errors.logbook_number?.message}
             {...register("logbook_number")}
           />
-          <SelectField
+          <TextField
             id="truck_type"
             label="Truck Type *"
-            placeholder="Select type"
-            options={TRUCK_TYPES}
             error={errors.truck_type?.message}
             {...register("truck_type")}
           />

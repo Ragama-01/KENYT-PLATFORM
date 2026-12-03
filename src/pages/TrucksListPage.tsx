@@ -38,6 +38,7 @@ const COLUMNS = [
 
 const COLUMN_LABELS: Record<string, string> = {
   image: "Image", registration_number: "Truck Reg No.", logbook_number: "Truck Logbook No.",
+  truck_type: "Truck Type",
   truck_comesa_policy_number: "Truck COMESA No.", truck_comesa_date_expiry: "Truck COMESA Expiry",
   driver_name: "Driver Full Names", trailer_registration: "Trailer Reg No.",
   logbook_trailer: "Trailer Logbook No.", trailer_comesa_policy_number: "Trailer COMESA No.",
