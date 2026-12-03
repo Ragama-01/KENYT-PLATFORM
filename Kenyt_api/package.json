@@ -4,6 +4,9 @@
   "description": "Kenyt International backend API (Fastify + Prisma)",
   "main": "dist/server.js",
   "type": "commonjs",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc",

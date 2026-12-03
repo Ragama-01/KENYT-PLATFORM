@@ -1,0 +1,5 @@
+[phases.setup]
+nixPkgs = ["nodejs_20", "openssl", "libcxx"]
+
+[start]
+cmd = "npx prisma migrate deploy && node dist/server.js"
